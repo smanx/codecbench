@@ -86,6 +86,17 @@ sh gradlew testDebugUnitTest  # 运行纯逻辑单元测试（矩阵/统计/结�
 > - `settings.gradle.kts` 与 `gradle-wrapper.properties` 优先使用阿里云/Tencent 镜像（本环境访问官方源较慢）；如在其他网络环境可改回 `google()`/`mavenCentral()` 与 `services.gradle.org`。
 > - 本环境验证记录：`assembleDebug` 成功、`testDebugUnitTest` 3 项全部通过、`lintDebug` 0 errors / 0 warnings。
 
+## CI / 发布（GitHub Actions）
+
+工作流：`.github/workflows/release.yml`
+
+- **Tag 推送 → 正式 Release**：推送任意 tag（建议 `v1.3.0` 形式）后自动运行单元测试 + `assembleRelease`，创建对应 GitHub Release 并附带 `CodecBench-<tag>.apk`，同时上传为 Actions artifact。
+- **手动触发 → Pre-release**：在 Actions 页面选择 “Build and Release APK” → Run workflow，可填写 tag（留空自动生成 `pre-YYYYMMDD-HHMMSS`），构建并发布为 **Pre-release**。
+- **签名**：
+  - 未配置 secrets 时，CI 使用临时生成的 keystore 签名，APK 可直接安装测试（不适合上架或长期升级）。
+  - 正式发布可在仓库 Secrets 配置：`KEYSTORE_BASE64`（keystore 文件 base64）、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`，构建时会自动改用正式签名。
+- 本地构建 release 包：`sh gradlew assembleRelease`，产物位于 `app/build/outputs/apk/release/app-release.apk`（未设置 `KEYSTORE_FILE` 时回退 debug 签名）。
+
 ## 验证情况
 
 - 已通过：Gradle 编译打包（生成 `dist/CodecBench-debug.apk`，`minSdk=21` 已用 apkanalyzer 校验）、3 个单元测试（用例矩阵与竖屏宽高交换、统计分位数/标准差、自动结论 + Markdown/CSV/HTML/JSON 渲染与 JSON 回读）、Android Lint（0 errors / 0 warnings，含 API 21 兼容性 NewApi 检查）。
