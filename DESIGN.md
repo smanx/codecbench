@@ -2,7 +2,7 @@
 
 > 背景：当前测试环境是 Android 上的 Linux 容器（proot），ffmpeg 无 mediacodec，无法触达硬件编解码器，因此做一个原生 Android APP 直接调用 `MediaCodec`。
 
-- **包名**：`com.n1.codecbench`　**App 名**：CodecBench
+- **打包 ID（applicationId）**：`io.github.smanx.codecbench`（代码 namespace/源码包名仍为 `com.n1.codecbench`）　**App 名**：CodecBench
 - **技术栈**：Kotlin 2.0.21、Jetpack Compose (Material3)、Coroutines/Flow、Navigation Compose、kotlinx-serialization；minSdk **21（Android 5.0）**、targetSdk 35；数据以 JSON 文件保存在应用私有目录（历史报告、片源索引），无需 Room/额外注解处理器
 - **实现位置**：`/storage/emulated/0/codes/codecbench`（详细说明见同目录 `README.md`）
 

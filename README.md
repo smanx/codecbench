@@ -1,6 +1,6 @@
 # CodecBench — Android 编解码性能基准测试 APP
 
-包名：`com.n1.codecbench`　|　minSdk 21 (Android 5.0)　|　targetSdk 35　|　Kotlin + Jetpack Compose
+打包 ID（applicationId）：`io.github.smanx.codecbench`（代码 namespace/源码包名仍为 `com.n1.codecbench`）　|　minSdk 21 (Android 5.0)　|　targetSdk 35　|　Kotlin + Jetpack Compose
 
 在真机上直接调用 `MediaCodec`，自动生成多分辨率测试视频，对 **H.264 / H.265 / VP9 / AV1** 的
 **编码、解码、端到端（编码+解码）**、**硬件实现 / 软件实现**做基准测试，输出**平均每帧延迟、P50/P90/P99、吞吐 fps、首帧延迟、CPU 占用**等指标，并自动生成结论与可分享报告。
